@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe4d2">
+<meta name="description" content="Tjiwalen Photo Booth - ambil empat foto langsung dari kamera tablet.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--cream:#f3eadb;--paper:#fffaf1;--ink:#34271f;--rust:#a94f32;--muted:#88786b;--line:#dfd0bc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+.top{height:78px;padding:12px clamp(16px,4vw,54px);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#f7efe3}
+.brandmark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:#fff;font-family:'Playfair Display';font-size:26px}
+.eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;color:var(--rust);margin:0 0 5px}
+h1{font-size:16px;letter-spacing:1.8px;margin:0;font-weight:700}h1 span{font-weight:400}
+.install{margin-left:auto;border:1px solid var(--rust);background:transparent;color:var(--rust);padding:10px 14px;border-radius:20px}
+main{max-width:1120px;margin:auto;padding:26px clamp(16px,4vw,42px) 40px}
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;margin:12px 0 26px}
+.intro h2,.result h2{font:700 clamp(36px,6vw,58px)/.98 'Playfair Display',serif;margin:5px 0 10px}.intro h2 em,.result h2 em{color:var(--rust)}
+.sub{color:var(--muted);max-width:420px;font-size:13px;line-height:1.6;margin:0}
+.booth{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:18px;align-items:stretch}
+.camera-area,.session,.result{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px #5b39200b}
+.camera-head,.session-title{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#c6b7a6}
+.view-wrap{position:relative;aspect-ratio:4/3;background:#2d2722;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f8eee0;gap:7px;background:linear-gradient(135deg,#45352b,#201b18)}
+.camera-icon{font-size:46px;color:#d9a68c}.placeholder small{color:#d4c2b2;font-size:11px}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;color:white;font:700 100px 'Playfair Display';text-shadow:0 3px 18px #000}
+.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none}.flash.go{animation:flash .22s}@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.camera-controls,.result-actions{display:flex;gap:9px;margin-top:12px}
+button{font:600 12px 'DM Sans';cursor:pointer;border-radius:24px;padding:12px 18px;border:0}
+button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--rust);color:white}.secondary{background:#eee2d2;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+.session{display:flex;flex-direction:column}.session-title{margin:2px 0 12px}.progress{height:5px;background:#eee3d5;border-radius:9px;overflow:hidden}.progress div{height:100%;width:0;background:var(--rust);transition:width .3s}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:16px 0 18px}
+.thumb{aspect-ratio:1.15;background:#eee5d9;border:1px dashed #cdbba6;border-radius:9px;display:grid;place-items:center;color:#ad9a87;font-size:12px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}.setting-label{font-size:10px;color:var(--muted);margin:0 0 6px}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fffaf1;color:var(--ink);font:12px 'DM Sans'}
+.wide{width:100%;margin-top:14px}.text-btn{background:transparent;color:var(--rust);margin-top:4px}
+.result{margin-top:20px;text-align:center}.result-copy p:not(.eyebrow){font-size:12px;color:var(--muted)}
+.result-card{max-width:270px;margin:18px auto;background:white;padding:8px;border-radius:8px;box-shadow:0 8px 25px #3923161c}
+#stripCanvas{width:100%;height:auto;display:block}.result-actions{justify-content:center}.result .hint{max-width:450px;margin:12px auto 0}
+footer{text-align:center;padding:20px;font-size:9px;letter-spacing:2px;color:#9a8877}
+.hidden{display:none!important}
+@media(max-width:720px){.booth{grid-template-columns:1fr}.intro{margin-top:8px}.session{order:2}.thumbs{grid-template-columns:repeat(4,1fr)}.camera-controls button{flex:1}.top{height:68px}main{padding-top:18px}}
+
+</style>
+<title>Tjiwalen Photo Booth</title>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark">T</div>
+  <div><div class="eyebrow">JAPANESE STREET PHOTO BOOTH</div><h1>TJIWALEN <span>PHOTO BOOTH</span></h1></div>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">A LITTLE MOMENT, A CUTE MEMORY</p>
+    <h2>Let’s make<br><em>memories!</em></h2>
+    <p class="sub">Ambil 4 pose terbaikmu. Hasilnya jadi satu photo strip khas Tjiwalen.</p>
+  </section>
+
+  <section class="booth">
+    <div class="camera-area">
+      <div class="camera-head"><span id="cameraStatus">KAMERA BELUM AKTIF</span><span class="live-dot"></span></div>
+      <div class="view-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="previewCanvas" class="hidden"></canvas>
+        <div id="cameraPlaceholder" class="placeholder">
+          <div class="camera-icon">◎</div>
+          <strong>Siap untuk berfoto?</strong>
+          <small>Aktifkan kamera tablet untuk memulai.</small>
+        </div>
+        <div id="countdown" class="countdown hidden"></div>
+        <div id="flash" class="flash"></div>
+      </div>
+      <div class="camera-controls">
+        <button id="startBtn" class="primary">Aktifkan Kamera</button>
+        <button id="switchBtn" class="secondary" disabled>Ganti Kamera</button>
+      </div>
+      <p class="hint">Letakkan tablet pada posisi yang stabil. Kamera depan cocok untuk selfie.</p>
+    </div>
+
+    <aside class="session">
+      <div class="session-title"><span>YOUR SESSION</span><span id="shotCount">0 / 4</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="thumbs">
+        <div class="thumb" id="thumb0"><span>01</span></div>
+        <div class="thumb" id="thumb1"><span>02</span></div>
+        <div class="thumb" id="thumb2"><span>03</span></div>
+        <div class="thumb" id="thumb3"><span>04</span></div>
+      </div>
+      <label class="setting-label" for="delaySelect">Jeda sebelum foto</label>
+      <select id="delaySelect"><option value="3">3 detik</option><option value="5" selected>5 detik</option><option value="10">10 detik</option></select>
+      <button id="captureBtn" class="primary wide" disabled>Mulai 4 Foto</button>
+      <button id="resetBtn" class="text-btn" disabled>Ulangi sesi</button>
+    </aside>
+  </section>
+
+  <section id="resultSection" class="result hidden">
+    <div class="result-copy"><p class="eyebrow">YOUR PHOTO STRIP IS READY</p><h2>So cute. So <em>you.</em></h2><p>Unduh hasil fotomu dan simpan kenangan hari ini.</p></div>
+    <div class="result-card"><canvas id="stripCanvas" width="720" height="2200"></canvas></div>
+    <div class="result-actions"><button id="downloadBtn" class="primary">Unduh Photo Strip</button><button id="againBtn" class="secondary">Foto Lagi</button></div>
+    <p class="hint">Versi ini menyimpan hasil langsung di tablet. Pengiriman melalui QR akan ditambahkan setelah sistem online disiapkan.</p>
+  </section>
+</main>
+<footer>© TJIWALEN PHOTO BOOTH · MADE WITH LOVE</footer>
+<script>
+const video=document.getElementById('video');
+const startBtn=document.getElementById('startBtn'), switchBtn=document.getElementById('switchBtn');
+const captureBtn=document.getElementById('captureBtn'), resetBtn=document.getElementById('resetBtn');
+const statusEl=document.getElementById('cameraStatus'), placeholder=document.getElementById('cameraPlaceholder');
+const countdownEl=document.getElementById('countdown'), flash=document.getElementById('flash');
+const shots=[], thumbs=[0,1,2,3].map(i=>document.getElementById('thumb'+i));
+let stream=null, facing='user', busy=false;
+
+async function startCamera(){
+  try{
+    if(stream) stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
+    video.srcObject=stream; await video.play();
+    placeholder.classList.add('hidden'); statusEl.textContent='KAMERA AKTIF'; document.querySelector('.live-dot').style.background='#4c9b64';
+    captureBtn.disabled=false; switchBtn.disabled=false; startBtn.textContent='Matikan / Aktifkan';
+  }catch(err){statusEl.textContent='IZIN KAMERA DIPERLUKAN';alert('Kamera belum bisa dibuka. Pastikan izin kamera untuk browser diaktifkan, lalu buka aplikasi melalui HTTPS. Detail: '+err.message)}
+}
+startBtn.addEventListener('click',()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;placeholder.classList.remove('hidden');statusEl.textContent='KAMERA NONAKTIF';document.querySelector('.live-dot').style.background='#c6b7a6';captureBtn.disabled=true;switchBtn.disabled=true;startBtn.textContent='Aktifkan Kamera'}else startCamera()});
+switchBtn.addEventListener('click',async()=>{facing=facing==='user'?'environment':'user';await startCamera()});
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function takeShot(){
+  const c=document.createElement('canvas');c.width=video.videoWidth||1280;c.height=video.videoHeight||720;
+  const ctx=c.getContext('2d');
+  if(facing==='user'){ctx.translate(c.width,0);ctx.scale(-1,1)}
+  ctx.drawImage(video,0,0,c.width,c.height);
+  return new Promise(resolve=>c.toBlob(b=>resolve(b),'image/jpeg',.92));
+}
+async function runSession(){
+ if(!stream||busy)return;busy=true;captureBtn.disabled=true;resetBtn.disabled=true;shots.length=0;updateUI();
+ const delay=Number(document.getElementById('delaySelect').value);
+ try{
+  for(let i=0;i<4;i++){
+   for(let n=delay;n>0;n--){countdownEl.textContent=n;countdownEl.classList.remove('hidden');await wait(1000)}
+   countdownEl.classList.add('hidden');const blob=await takeShot();shots.push(blob);
+   flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');updateUI();
+   if(i<3)await wait(650);
+  }
+  makeStrip();document.getElementById('resultSection').classList.remove('hidden');document.getElementById('resultSection').scrollIntoView({behavior:'smooth'});
+ }catch(e){alert('Sesi foto gagal: '+e.message)}
+ finally{countdownEl.classList.add('hidden');busy=false;captureBtn.disabled=false;resetBtn.disabled=false;captureBtn.textContent='Ambil Ulang 4 Foto'}
+}
+function updateUI(){
+ document.getElementById('shotCount').textContent=shots.length+' / 4';
+ document.getElementById('progressBar').style.width=(shots.length*25)+'%';
+ shots.forEach((blob,i)=>{const img=document.createElement('img');const url=URL.createObjectURL(blob);img.src=url;thumbs[i].replaceChildren(img)});
+ for(let i=shots.length;i<4;i++)thumbs[i].innerHTML='<span>0'+(i+1)+'</span>';
+}
+function loadImage(blob){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=URL.createObjectURL(blob)})}
+async function makeStrip(){
+ const canvas=document.getElementById('stripCanvas'),ctx=canvas.getContext('2d');
+ const W=720,H=2200,pad=28,gap=18,top=130,bottom=110,photoH=(H-top-bottom-gap*3-pad*2)/4;
+ canvas.width=W;canvas.height=H;
+ ctx.fillStyle='#f7efe3';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#a94f32';ctx.textAlign='center';ctx.font='bold 28px Arial';ctx.fillText('TJIWALEN PHOTO BOOTH',W/2,60);
+ ctx.fillStyle='#6e5748';ctx.font='20px Arial';ctx.fillText('A LITTLE MOMENT, A CUTE MEMORY',W/2,94);
+ for(let i=0;i<4;i++){
+  const img=await loadImage(shots[i]);const x=pad,y=top+i*(photoH+gap),w=W-pad*2,h=photoH;
+  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+  ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.restore();
+ }
+ ctx.fillStyle='#a94f32';ctx.font='bold 24px Arial';ctx.fillText('TIGA RASA. SATU CERITA.',W/2,H-48);
+}
+captureBtn.addEventListener('click',runSession);
+resetBtn.addEventListener('click',()=>{shots.length=0;updateUI();captureBtn.textContent='Mulai 4 Foto';document.getElementById('resultSection').classList.add('hidden');resetBtn.disabled=true});
+document.getElementById('againBtn').addEventListener('click',()=>{document.getElementById('resultSection').classList.add('hidden');shots.length=0;updateUI();captureBtn.textContent='Mulai 4 Foto';captureBtn.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('downloadBtn').addEventListener('click',()=>{const a=document.createElement('a');a.download='Tjiwalen-Photo-Strip.jpg';a.href=document.getElementById('stripCanvas').toDataURL('image/jpeg',.95);a.click()});
+
+
+</script>
+</body>
+</html>
