@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id">
-<head> 
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171717"><title>Street Photobooth Garut</title>
 <style>
@@ -167,7 +167,7 @@ let selected=0,stream=null,facing="user",blobs=[],busy=false;
 let cameraSettings={resolution:"1080",brightness:100,contrast:105,saturation:110,mirror:true};
 let adminUnlocked=false;
 let phonePeer=null,phoneData=null,phoneCall=null,phoneRemoteStream=null,phoneToken=null,phoneConnected=false;
-const PHONE_CAMERA_PAGE='https://ariefsaepulrohman.github.io/tjiwalen-photobooth/camera.html';
+const PHONE_CAMERA_PAGE='https://ariefsaepulrohman.github.io/tjiwalen-photo-booth/camera.html';
 
 const $=id=>document.getElementById(id);
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');$('stepLabel').textContent=({welcome:'WELCOME',templates:'PREVIEW',camera:'SESI FOTO',result:'HASIL FOTO',done:'SELESAI',gallery:'GALERI',adminLogin:'ADMIN',admin:'ADMIN'})[id];window.scrollTo(0,0)}
