@@ -1,180 +1,329 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#efe4d2">
-<meta name="description" content="Tjiwalen Photo Booth - ambil empat foto langsung dari kamera tablet.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171717"><title>Street Photobooth Garut</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
-:root{--cream:#f3eadb;--paper:#fffaf1;--ink:#34271f;--rust:#a94f32;--muted:#88786b;--line:#dfd0bc}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-.top{height:78px;padding:12px clamp(16px,4vw,54px);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#f7efe3}
-.brandmark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--rust);color:#fff;font-family:'Playfair Display';font-size:26px}
-.eyebrow{font-size:9px;letter-spacing:2px;font-weight:700;color:var(--rust);margin:0 0 5px}
-h1{font-size:16px;letter-spacing:1.8px;margin:0;font-weight:700}h1 span{font-weight:400}
-.install{margin-left:auto;border:1px solid var(--rust);background:transparent;color:var(--rust);padding:10px 14px;border-radius:20px}
-main{max-width:1120px;margin:auto;padding:26px clamp(16px,4vw,42px) 40px}
-.intro{display:flex;flex-direction:column;align-items:center;text-align:center;margin:12px 0 26px}
-.intro h2,.result h2{font:700 clamp(36px,6vw,58px)/.98 'Playfair Display',serif;margin:5px 0 10px}.intro h2 em,.result h2 em{color:var(--rust)}
-.sub{color:var(--muted);max-width:420px;font-size:13px;line-height:1.6;margin:0}
-.booth{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:18px;align-items:stretch}
-.camera-area,.session,.result{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px #5b39200b}
-.camera-head,.session-title{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--muted);margin-bottom:12px}
-.live-dot{width:8px;height:8px;border-radius:50%;background:#c6b7a6}
-.view-wrap{position:relative;aspect-ratio:4/3;background:#2d2722;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+:root{--bg:#171717;--panel:#222;--paper:#f5efe6;--muted:#b8b1a8;--accent:#d66a45;--line:#3c3a37}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font-family:Arial, sans-serif;min-height:100vh}
+button{border:0;border-radius:14px;padding:15px 20px;font-size:15px;font-weight:800;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:white}.secondary{background:#343330;color:var(--paper);border:1px solid #55514b}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#111;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:2px;font-size:16px}.brand small{display:block;color:var(--accent);font-size:9px;letter-spacing:3px;margin-top:3px}
+#stepLabel{font-size:11px;color:var(--muted);letter-spacing:1px}
+main{max-width:1120px;margin:auto;padding:22px 24px 36px}
+.screen{display:none}.screen.active{display:block}
+.hero{text-align:center;padding:5vh 10px 3vh}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:12px 0;font-weight:900;letter-spacing:-2px}
+h2{font-size:clamp(27px,4vw,42px);margin:8px 0 12px}.muted{color:var(--muted);line-height:1.55}
+.hero .primary{min-width:230px;margin-top:22px;font-size:17px}
+.tipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:28px auto}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.tip b{display:block;margin:7px 0}.tip span{font-size:12px;color:var(--muted)}
+.template-grid{display:none}
+.template{display:none}
+.template.selected{border-color:var(--accent);background:#30251f}
+.sample{height:118px;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-bottom:9px;color:#30251f}
+.sample .mini{width:76%;height:15px;border:1px solid;border-radius:2px;position:relative;display:flex;align-items:center;justify-content:flex-start;padding-left:4px}
+.sample .mini i{font-size:7px;font-style:normal;font-weight:900;opacity:.8}
+.sample-brand{font-size:11px;letter-spacing:3px}.sample-sub,.sample-foot{font-size:7px;letter-spacing:1px}
+.sample-film{border:4px solid #47392d;background-image:repeating-linear-gradient(0deg,transparent,transparent 5px,#0000000b 6px)}
+.sample-noir .mini-noir{border-radius:0!important}
+.sample-love .mini-love{border-radius:9px 2px 9px 2px!important}
+.sample-concrete .mini-concrete{border-radius:0!important;transform:skew(-3deg)}
+.sample-blue .mini-blue{border-radius:50px!important}
+.sample-editorial .mini-editorial{border-left:6px solid!important;border-radius:0!important}
+.sample-botanical .mini-botanical{border-radius:12px 2px 12px 2px!important}
+.sample-sun .mini-sun{border-radius:50px!important}
+.sample-after .mini-after{border-radius:0!important;border-style:dashed!important}
+.caption-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.caption-panel label{display:block;font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.caption-panel input{width:100%;padding:14px;border-radius:10px;border:1px solid #5a554f;background:#171717;color:#fff;font-size:16px}
+.caption-panel .muted{font-size:11px;margin-top:7px}
+.preview-card{max-width:300px;margin:20px auto;background:#f4eee3;color:#27231f;padding:12px 12px 16px;border-radius:8px;box-shadow:0 12px 30px #0005;text-align:center}.preview-title{font-weight:900;letter-spacing:2px;font-size:14px;padding:8px 0 12px}.preview-photos{display:grid;gap:6px}.preview-photos span{height:44px;background:linear-gradient(120deg,#b9b0a1,#ddd5c8);display:block}.preview-name{font-weight:900;font-size:13px;margin-top:12px}.preview-tag{font-size:8px;letter-spacing:1px;margin-top:5px}.preview-ig{font-size:9px;margin-top:5px;color:#9b513b}.consent-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;font-size:13px;line-height:1.5}.consent-box label{display:flex;gap:10px;align-items:flex-start}.consent-box input{width:18px;height:18px;flex:none;margin-top:2px}.watermark-note{font-size:12px;color:#d9b99f;line-height:1.5}
+
+.template strong{font-size:12px;display:block}.template small{font-size:10px;color:var(--muted)}
+.camera-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);gap:16px}
+.camera-box,.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.video-wrap{position:relative;background:#080808;aspect-ratio:4/3;border-radius:12px;overflow:hidden;display:grid;place-items:center}
 video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f8eee0;gap:7px;background:linear-gradient(135deg,#45352b,#201b18)}
-.camera-icon{font-size:46px;color:#d9a68c}.placeholder small{color:#d4c2b2;font-size:11px}
-.countdown{position:absolute;inset:0;display:grid;place-items:center;color:white;font:700 100px 'Playfair Display';text-shadow:0 3px 18px #000}
-.flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none}.flash.go{animation:flash .22s}@keyframes flash{0%{opacity:.9}100%{opacity:0}}
-.camera-controls,.result-actions{display:flex;gap:9px;margin-top:12px}
-button{font:600 12px 'DM Sans';cursor:pointer;border-radius:24px;padding:12px 18px;border:0}
-button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--rust);color:white}.secondary{background:#eee2d2;color:var(--ink);border:1px solid var(--line)}
-.hint{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
-.session{display:flex;flex-direction:column}.session-title{margin:2px 0 12px}.progress{height:5px;background:#eee3d5;border-radius:9px;overflow:hidden}.progress div{height:100%;width:0;background:var(--rust);transition:width .3s}
-.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:16px 0 18px}
-.thumb{aspect-ratio:1.15;background:#eee5d9;border:1px dashed #cdbba6;border-radius:9px;display:grid;place-items:center;color:#ad9a87;font-size:12px;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}.setting-label{font-size:10px;color:var(--muted);margin:0 0 6px}
-select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fffaf1;color:var(--ink);font:12px 'DM Sans'}
-.wide{width:100%;margin-top:14px}.text-btn{background:transparent;color:var(--rust);margin-top:4px}
-.result{margin-top:20px;text-align:center}.result-copy p:not(.eyebrow){font-size:12px;color:var(--muted)}
-.result-card{max-width:270px;margin:18px auto;background:white;padding:8px;border-radius:8px;box-shadow:0 8px 25px #3923161c}
-#stripCanvas{width:100%;height:auto;display:block}.result-actions{justify-content:center}.result .hint{max-width:450px;margin:12px auto 0}
-footer{text-align:center;padding:20px;font-size:9px;letter-spacing:2px;color:#9a8877}
-.hidden{display:none!important}
-@media(max-width:720px){.booth{grid-template-columns:1fr}.intro{margin-top:8px}.session{order:2}.thumbs{grid-template-columns:repeat(4,1fr)}.camera-controls button{flex:1}.top{height:68px}main{padding-top:18px}}
+.camera-settings{display:none;background:#302d29;border:1px solid #575149;border-radius:14px;padding:14px;margin:12px 0}.camera-settings.open{display:block}.setting-row{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.setting-row input,.setting-row select{width:100%}.setting-row output{text-align:right;color:#e5b49b;font-weight:800}.setting-help{font-size:11px;color:var(--muted);line-height:1.45}
+#cameraHelp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#ddd;background:#151515}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,14vw,130px);font-weight:900;text-shadow:0 2px 20px #000}
+.shotrow{display:flex;gap:8px;margin-top:12px}.shot{flex:1;aspect-ratio:1;background:#343330;border-radius:8px;overflow:hidden;border:1px dashed #666;display:grid;place-items:center;color:#aaa;font-size:12px}.shot img{width:100%;height:100%;object-fit:cover}
+.sidebox{display:flex;flex-direction:column;gap:12px}.pose{font-size:17px;font-weight:800;line-height:1.35;background:#30251f;padding:18px;border-radius:14px}.progress{height:7px;background:#444;border-radius:9px;overflow:hidden}.progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.result-layout{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:24px;align-items:start}
+.strip-frame{background:#f5efe6;padding:12px;border-radius:10px;max-width:330px;margin:auto;box-shadow:0 12px 35px #0008}
+#strip{width:100%;height:auto;display:block}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:18px}.gallery-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}.gallery-card img{width:100%;height:250px;object-fit:contain;background:#111;border-radius:8px}.gallery-card small{display:block;color:var(--muted);margin:8px 2px}.gallery-empty{padding:34px 18px;text-align:center;background:var(--panel);border:1px dashed #625c54;border-radius:14px;color:var(--muted)}
+.done{text-align:center;padding:4vh 10px}
+footer{text-align:center;color:#777;font-size:10px;letter-spacing:2px;padding:16px}
+@media(max-width:760px){main{padding:16px}.template-grid{grid-template-columns:repeat(2,1fr)}.camera-layout{grid-template-columns:1fr}.result-layout{grid-template-columns:1fr}.tipgrid{grid-template-columns:1fr}.tip{padding:12px}.hero{padding-top:3vh}header{padding:0 14px}}
+@media(min-width:761px) and (max-height:650px){main{padding-top:10px}.hero{padding:1vh 10px}.template-grid{gap:8px}.sample{height:90px}}
 
-</style>
-<title>Tjiwalen Photo Booth</title>
-</head>
+.admin-entry{padding:8px 11px;font-size:10px;letter-spacing:1px}
+.admin-panel{max-width:430px;margin:7vh auto;background:var(--panel);padding:26px;border:1px solid var(--line);border-radius:18px}
+.admin-pin{width:100%;padding:15px;border-radius:10px;border:1px solid #625c54;background:#151515;color:white;font-size:22px;letter-spacing:8px;margin:12px 0}
+.admin-error{color:#ff9b80;min-height:18px;font-size:12px}
+.admin-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.admin-tab{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.admin-camera-preview{height:260px;position:relative;background:#080808;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.admin-camera-preview video{width:100%;height:100%;object-fit:cover}
+#adminCameraHelp{position:absolute;color:#eee;background:#111b;padding:10px;border-radius:8px}
+.admin-settings{margin-top:18px;padding:14px;background:#1b1a18;border-radius:12px}
+.admin-settings .setting-row{grid-template-columns:120px 1fr 50px}
+\n
+.phone-pair{margin-top:16px;padding:16px;background:#1b1a18;border:1px solid #575149;border-radius:14px}
+.phone-pair-grid{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
+#phoneQr{width:170px;height:170px;background:white;padding:8px;border-radius:10px;display:grid;place-items:center}
+#phoneQr img{max-width:100%}.connection-status{font-weight:800;color:#e5b49b}.pair-url{word-break:break-all;font-size:11px;color:#b9b0a4}
+@media(max-width:600px){.phone-pair-grid{grid-template-columns:1fr}#phoneQr{margin:auto}}
+</style></head>
 <body>
-<header class="top">
-  <div class="brandmark">T</div>
-  <div><div class="eyebrow">JAPANESE STREET PHOTO BOOTH</div><h1>TJIWALEN <span>PHOTO BOOTH</span></h1></div>
-</header>
-
+<header><div class="brand">STREET PHOTOBOOTH<small>GARUT · YOUR STREET, YOUR STORY</small></div><div style="display:flex;align-items:center;gap:12px"><button class="secondary admin-entry" onclick="showAdminLogin()">ADMIN</button><div id="stepLabel">WELCOME</div></div></header>
 <main>
-  <section class="intro">
-    <p class="eyebrow">A LITTLE MOMENT, A CUTE MEMORY</p>
-    <h2>Let’s make<br><em>memories!</em></h2>
-    <p class="sub">Ambil 4 pose terbaikmu. Hasilnya jadi satu photo strip khas Tjiwalen.</p>
-  </section>
+<section id="welcome" class="screen active">
+ <div class="hero"><div class="eyebrow">STREET PHOTO EXPERIENCE</div><h1>YOUR STREET.<br>YOUR STORY.</h1><p class="muted">Empat foto di tempat pilihanmu. Satu kenangan yang bisa dibawa pulang.</p><div class="preview-card"><div class="preview-title">GARUT STREET PHOTOBOOTH</div><div class="preview-photos"><span></span><span></span><span></span><span></span></div><div class="preview-name">NAMA PELANGGAN</div><div class="preview-tag">YOUR STREET. YOUR STORY. YOUR MEMORIES.</div><div class="preview-ig">@garutstreetphotobooth</div></div><button class="primary" onclick="beginCamera()">MULAI FOTO →</button></div>
+ <div class="tipgrid"><div class="tip">☀️<b>Cari cahaya</b><span>Hadap ke arah cahaya, hindari matahari tepat di belakangmu.</span></div><div class="tip">📍<b>Pilih spot aman</b><span>Gunakan area outlet atau trotoar yang aman, jangan di badan jalan.</span></div><div class="tip">📸<b>Siapkan pose</b><span>Berdiri dalam frame dan ikuti hitung mundur.</span></div></div>
+</section>
+<section id="templates" class="screen">
+ <div class="eyebrow">STEP 01 · CHOOSE YOUR FRAME</div><h2>Pilih template favoritmu</h2><p class="muted">Semua template memakai foto asli dari spot pilihanmu. Pilih satu sebelum mulai.</p>
+ <div id="templateGrid" class="template-grid"></div><div class="actions"><button class="secondary" onclick="go('welcome')">Kembali</button><button class="primary" onclick="beginCamera()">PILIH & LANJUT →</button></div>
+</section>
+<section id="camera" class="screen">
+ <div class="eyebrow">STEP 02 · PHOTO SESSION</div><h2>Siap berpose?</h2><p class="muted">Pastikan semua orang masuk frame. Aplikasi akan mengambil 4 foto secara otomatis.</p>
+ <div class="camera-layout"><div class="camera-box"><div class="video-wrap"><video id="video" autoplay playsinline muted></video><div id="cameraHelp">Preview kamera akan aktif saat sesi dimulai.</div><div id="count" class="count" hidden></div></div><div class="shotrow" id="shots"><div class="shot">01</div><div class="shot">02</div><div class="shot">03</div><div class="shot">04</div></div><div class="actions"><button class="secondary" onclick="switchCamera()" id="switchBtn" disabled>Ganti Kamera</button><button class="primary" onclick="startSession()" id="startSessionBtn">AKTIFKAN KAMERA</button></div>
+</div><div><div class="muted" id="shotProgress">0 dari 4 foto</div><div class="progress"><div id="progress"></div></div></div><p class="muted" style="font-size:12px">Jangan berpindah tempat saat hitung mundur. Setelah foto keempat, hasil strip akan dibuat otomatis.</p></div></div>
+</section>
+<section id="result" class="screen">
+ <div class="eyebrow">STEP 03 · YOUR PHOTO STRIP</div><h2>Kenanganmu sudah jadi!</h2><p class="muted">Periksa hasil fotomu. Versi gratis menggunakan watermark.</p>
+ <div class="caption-panel">
+ <label for="customerCaption">NAMA PELANGGAN</label>
+ <input id="customerCaption" maxlength="42" placeholder="Contoh: Dina & Raka" oninput="makeStrip()">
+ <p class="muted">Nama akan dicetak di bawah empat foto.</p>
+ </div>
+ <div class="result-layout"><div class="strip-frame"><canvas id="strip" width="900" height="3000"></canvas></div><div class="sidebox"><div class="pose">Foto gratis untuk kamu. Kenangan untuk dibawa pulang.</div><div class="consent-box"><label><input type="checkbox" id="publishConsent"><span><b>Saya mengizinkan foto ini diunggah ke Instagram @garutstreetphotobooth.</b><br><small>Opsional. Jika tidak dicentang, foto tidak dipublikasikan.</small></span></label></div><button class="primary" onclick="downloadStrip(true)">⬇ UNDUH GRATIS · DENGAN WATERMARK</button><div class="consent-box"><b>Ingin versi tanpa watermark?</b><p style="margin:7px 0">Berikan apresiasi seikhlasnya kepada petugas. Setelah apresiasi, petugas dapat membantu menyimpan versi bersih.</p><button class="secondary" onclick="requestClean()">MINTA VERSI TANPA WATERMARK</button></div><button class="secondary" onclick="retake()">ULANGI FOTO</button><button class="secondary" onclick="newCustomer()">SELESAI · PELANGGAN BERIKUTNYA</button><p id="saveStatus" class="muted" style="font-size:12px">Versi gratis akan disimpan dengan watermark.</p></div></div>
+</section>
 
-  <section class="booth">
-    <div class="camera-area">
-      <div class="camera-head"><span id="cameraStatus">KAMERA BELUM AKTIF</span><span class="live-dot"></span></div>
-      <div class="view-wrap">
-        <video id="video" autoplay playsinline muted></video>
-        <canvas id="previewCanvas" class="hidden"></canvas>
-        <div id="cameraPlaceholder" class="placeholder">
-          <div class="camera-icon">◎</div>
-          <strong>Siap untuk berfoto?</strong>
-          <small>Aktifkan kamera tablet untuk memulai.</small>
-        </div>
-        <div id="countdown" class="countdown hidden"></div>
-        <div id="flash" class="flash"></div>
-      </div>
-      <div class="camera-controls">
-        <button id="startBtn" class="primary">Aktifkan Kamera</button>
-        <button id="switchBtn" class="secondary" disabled>Ganti Kamera</button>
-      </div>
-      <p class="hint">Letakkan tablet pada posisi yang stabil. Kamera depan cocok untuk selfie.</p>
-    </div>
 
-    <aside class="session">
-      <div class="session-title"><span>YOUR SESSION</span><span id="shotCount">0 / 4</span></div>
-      <div class="progress"><div id="progressBar"></div></div>
-      <div class="thumbs">
-        <div class="thumb" id="thumb0"><span>01</span></div>
-        <div class="thumb" id="thumb1"><span>02</span></div>
-        <div class="thumb" id="thumb2"><span>03</span></div>
-        <div class="thumb" id="thumb3"><span>04</span></div>
-      </div>
-      <label class="setting-label" for="delaySelect">Jeda sebelum foto</label>
-      <select id="delaySelect"><option value="3">3 detik</option><option value="5" selected>5 detik</option><option value="10">10 detik</option></select>
-      <button id="captureBtn" class="primary wide" disabled>Mulai 4 Foto</button>
-      <button id="resetBtn" class="text-btn" disabled>Ulangi sesi</button>
-    </aside>
-  </section>
+<section id="adminLogin" class="screen">
+ <div class="admin-panel">
+  <div class="eyebrow">AREA TERBATAS</div><h2>Admin Street Photobooth</h2>
+  <p class="muted">Masukkan PIN petugas untuk membuka pengaturan dan arsip.</p>
+  <input id="adminPinInput" class="admin-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN Admin">
+  <p id="adminLoginError" class="admin-error"></p>
+  <div class="actions"><button class="secondary" onclick="go('welcome')">Kembali</button><button class="primary" onclick="verifyAdminPin()">MASUK ADMIN</button></div>
+ </div>
+</section>
+<section id="admin" class="screen">
+ <div class="eyebrow">CONTROL CENTER</div><h2>Dashboard Admin</h2>
+ <div class="admin-tabs">
+  <button class="primary" onclick="showAdminTab('cameraAdmin')">Setup Kamera</button>
+  <button class="secondary" onclick="showAdminTab('galleryAdmin')">Galeri Arsip</button>
+  <button class="secondary" onclick="showAdminTab('identityAdmin')">Identitas</button>
+ </div>
+ <div id="cameraAdmin" class="admin-tab">
+  <h3>Setup Kamera</h3><p class="muted">Atur kualitas kamera dan lihat preview sebelum pelanggan mulai berfoto.</p>
+  <div class="admin-camera-preview"><video id="adminVideo" autoplay playsinline muted></video><div id="adminCameraHelp">Tekan Aktifkan Preview untuk menguji kamera.</div></div>
+  <div class="actions"><button class="primary" onclick="startAdminPreview()">AKTIFKAN PREVIEW</button><button class="secondary" onclick="switchCamera()">GANTI KAMERA</button></div>
+  <div class="phone-pair">
+   <h3>Hubungkan iPhone 13 Pro Max</h3>
+   <p class="muted">Tablet menerima live view dan foto dari iPhone melalui hotspot iPhone.</p>
+   <div class="phone-pair-grid"><div id="phoneQr"><span style="color:#333;font-size:12px;text-align:center">QR akan tampil setelah pairing dibuat</span></div><div>
+    <div id="phoneConnectionStatus" class="connection-status">Belum terhubung</div>
+    <p id="phonePairInstructions" class="setting-help">1. Pastikan tablet tersambung ke hotspot iPhone.<br>2. Tekan Buat QR Pairing.<br>3. Scan QR dari iPhone dan izinkan kamera.</p>
+    <div class="actions"><button class="primary" onclick="startPhonePairing()">BUAT QR PAIRING</button><button class="secondary" onclick="stopPhonePairing()">PUTUSKAN</button></div>
+    <div id="phonePairUrl" class="pair-url"></div>
+   </div></div>
+  </div>
+  <div class="admin-settings">
+   <div class="setting-row"><label for="cameraResolution">Resolusi</label><select id="cameraResolution" onchange="updateCameraSetting('resolution',this.value)"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">QHD 1440p</option></select><output> </output></div>
+   <div class="setting-row"><label for="cameraBrightness">Kecerahan</label><input id="cameraBrightness" type="range" min="70" max="140" value="100" oninput="updateCameraSetting('brightness',this.value)"><output id="brightnessValue">100%</output></div>
+   <div class="setting-row"><label for="cameraContrast">Kontras</label><input id="cameraContrast" type="range" min="80" max="130" value="105" oninput="updateCameraSetting('contrast',this.value)"><output id="contrastValue">105%</output></div>
+   <div class="setting-row"><label for="cameraSaturation">Saturasi</label><input id="cameraSaturation" type="range" min="70" max="140" value="110" oninput="updateCameraSetting('saturation',this.value)"><output id="saturationValue">110%</output></div>
+   <div class="setting-row"><label for="cameraMirror">Mirror selfie</label><input id="cameraMirror" type="checkbox" checked onchange="updateCameraSetting('mirror',this.checked)"><output id="mirrorValue">ON</output></div>
+   <p class="setting-help">Pengaturan disimpan di perangkat ini dan diterapkan pada preview serta hasil foto.</p>
+   <button class="secondary" onclick="resetCameraSettings()">RESET PENGATURAN</button>
+  </div>
+ </div>
+ <div id="galleryAdmin" class="admin-tab" hidden><h3>Galeri Arsip Bersih</h3><p class="muted">Hanya petugas yang dapat mengakses foto tanpa watermark.</p><div id="galleryGrid" class="gallery-grid"></div></div>
+ <div id="identityAdmin" class="admin-tab" hidden><h3>Identitas Photostrip</h3><p class="muted">Identitas yang tercetak pada hasil foto.</p><b>GARUT STREET PHOTOBOOTH</b><p>@garutstreetphotobooth</p><label>PIN admin baru</label><input id="newAdminPin" class="admin-pin" type="password" inputmode="numeric" maxlength="8" placeholder="Minimal 4 angka"><button class="primary" onclick="changeAdminPin()">SIMPAN PIN BARU</button><p class="setting-help">PIN awal: 2468. Segera ganti setelah instalasi.</p></div>
+ <div class="actions"><button class="secondary" onclick="adminLogout()">KELUAR DARI ADMIN</button></div>
+</section>
+\n<section id="gallery" class="screen">
+ <div class="eyebrow">STREET PHOTOBOOTH GARUT</div><h2>Galeri kenangan</h2>
+ <p class="muted">Hasil photostrip tersimpan otomatis di aplikasi ini pada perangkat yang digunakan.</p>
+ <div id="galleryGrid" class="gallery-grid"></div>
+ <div class="actions"><button class="secondary" onclick="go('welcome')">Kembali ke awal</button></div>
+</section>
 
-  <section id="resultSection" class="result hidden">
-    <div class="result-copy"><p class="eyebrow">YOUR PHOTO STRIP IS READY</p><h2>So cute. So <em>you.</em></h2><p>Unduh hasil fotomu dan simpan kenangan hari ini.</p></div>
-    <div class="result-card"><canvas id="stripCanvas" width="720" height="2200"></canvas></div>
-    <div class="result-actions"><button id="downloadBtn" class="primary">Unduh Photo Strip</button><button id="againBtn" class="secondary">Foto Lagi</button></div>
-    <p class="hint">Versi ini menyimpan hasil langsung di tablet. Pengiriman melalui QR akan ditambahkan setelah sistem online disiapkan.</p>
-  </section>
-</main>
-<footer>© TJIWALEN PHOTO BOOTH · MADE WITH LOVE</footer>
+<section id="done" class="screen"><div class="done"><div class="eyebrow">THANK YOU!</div><h1>SEE YOU<br>NEXT TIME.</h1><p class="muted">Terima kasih sudah mengabadikan momen bersama Street Photobooth Garut.</p><button class="primary" onclick="newCustomer()">KEMBALI KE AWAL</button></div></section>
+</main><footer>STREET PHOTOBOOTH GARUT · YOUR STREET. YOUR STORY.</footer>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const video=document.getElementById('video');
-const startBtn=document.getElementById('startBtn'), switchBtn=document.getElementById('switchBtn');
-const captureBtn=document.getElementById('captureBtn'), resetBtn=document.getElementById('resetBtn');
-const statusEl=document.getElementById('cameraStatus'), placeholder=document.getElementById('cameraPlaceholder');
-const countdownEl=document.getElementById('countdown'), flash=document.getElementById('flash');
-const shots=[], thumbs=[0,1,2,3].map(i=>document.getElementById('thumb'+i));
-let stream=null, facing='user', busy=false;
+const templates=[{name:"Street Signature",bg:"#F2EBDD",ink:"#27231F",accent:"#A65338",style:"signature",ornament:"signature"}];
+let selected=0,stream=null,facing="user",blobs=[],busy=false;
+let cameraSettings={resolution:"1080",brightness:100,contrast:105,saturation:110,mirror:true};
+let adminUnlocked=false;
+let phonePeer=null,phoneData=null,phoneCall=null,phoneRemoteStream=null,phoneToken=null,phoneConnected=false;
+const PHONE_CAMERA_PAGE='https://ariefsaepulrohman.github.io/tjiwalen-photobooth/camera.html';
 
-async function startCamera(){
-  try{
-    if(stream) stream.getTracks().forEach(t=>t.stop());
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
-    video.srcObject=stream; await video.play();
-    placeholder.classList.add('hidden'); statusEl.textContent='KAMERA AKTIF'; document.querySelector('.live-dot').style.background='#4c9b64';
-    captureBtn.disabled=false; switchBtn.disabled=false; startBtn.textContent='Matikan / Aktifkan';
-  }catch(err){statusEl.textContent='IZIN KAMERA DIPERLUKAN';alert('Kamera belum bisa dibuka. Pastikan izin kamera untuk browser diaktifkan, lalu buka aplikasi melalui HTTPS. Detail: '+err.message)}
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');$('stepLabel').textContent=({welcome:'WELCOME',templates:'PREVIEW',camera:'SESI FOTO',result:'HASIL FOTO',done:'SELESAI',gallery:'GALERI',adminLogin:'ADMIN',admin:'ADMIN'})[id];window.scrollTo(0,0)}
+function renderTemplates(){
+ const grid=$('templateGrid');grid.innerHTML='';
+ templates.forEach((t,i)=>{const b=document.createElement('button');b.className='template'+(i===selected?' selected':'');b.innerHTML=`<div class="sample sample-${t.style}" style="background:${t.bg};color:${t.ink}"><b class="sample-brand">SPB</b><small class="sample-sub">${t.ornament==='film'?'● REC  •  04 CUTS':t.ornament==='heart'?'♡ LITTLE MOMENTS':t.ornament==='noir'?'FRAME / 04':t.ornament==='sun'?'GOOD DAY CLUB':t.ornament==='moon'?'NIGHT EDITION':'PHOTO SERIES'}</small>${[1,2,3,4].map((_,j)=>`<div class="mini mini-${t.style}" style="border-color:${t.accent};background:${t.accent}22"><i>${String(j+1).padStart(2,'0')}</i></div>`).join('')}<small class="sample-foot">${t.ornament==='type'?'THE MOMENT ISSUE':t.ornament==='leaf'?'SLOW DAYS':t.ornament==='star'?'BLUE HOUR':'YOUR STORY'}</small></div><strong>${String(i+1).padStart(2,'0')} · ${t.name}</strong><small>4-cut vertical strip</small>`;b.onclick=()=>{selected=i;renderTemplates()};grid.appendChild(b)});
 }
-startBtn.addEventListener('click',()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;placeholder.classList.remove('hidden');statusEl.textContent='KAMERA NONAKTIF';document.querySelector('.live-dot').style.background='#c6b7a6';captureBtn.disabled=true;switchBtn.disabled=true;startBtn.textContent='Aktifkan Kamera'}else startCamera()});
-switchBtn.addEventListener('click',async()=>{facing=facing==='user'?'environment':'user';await startCamera()});
-function wait(ms){return new Promise(r=>setTimeout(r,ms))}
-async function takeShot(){
-  const c=document.createElement('canvas');c.width=video.videoWidth||1280;c.height=video.videoHeight||720;
-  const ctx=c.getContext('2d');
-  if(facing==='user'){ctx.translate(c.width,0);ctx.scale(-1,1)}
-  ctx.drawImage(video,0,0,c.width,c.height);
-  return new Promise(resolve=>c.toBlob(b=>resolve(b),'image/jpeg',.92));
+function cameraFilter(){return `brightness(${cameraSettings.brightness}%) contrast(${cameraSettings.contrast}%) saturate(${cameraSettings.saturation}%)`}
+function syncCameraSettings(){
+ $('video').style.filter=cameraFilter();if($('adminVideo')){$('adminVideo').style.filter=cameraFilter();$('adminVideo').style.transform=(facing==='user'&&cameraSettings.mirror)?'scaleX(-1)':'none';}
+ $('video').style.transform=(facing==='user'&&cameraSettings.mirror)?'scaleX(-1)':'none';
+ ['brightness','contrast','saturation'].forEach(k=>{const el=$( 'camera'+k[0].toUpperCase()+k.slice(1));if(el)el.value=cameraSettings[k];const out=$(k+'Value');if(out)out.textContent=cameraSettings[k]+'%'});
+ $('cameraResolution').value=cameraSettings.resolution;$('cameraMirror').checked=cameraSettings.mirror;$('mirrorValue').textContent=cameraSettings.mirror?'ON':'OFF';
 }
-async function runSession(){
- if(!stream||busy)return;busy=true;captureBtn.disabled=true;resetBtn.disabled=true;shots.length=0;updateUI();
- const delay=Number(document.getElementById('delaySelect').value);
+function toggleCameraSettings(){$('cameraSettings').classList.toggle('open');syncCameraSettings()}
+
+function showAdminLogin(){ $('adminPinInput').value='';$('adminLoginError').textContent='';go('adminLogin');}
+function verifyAdminPin(){
+ const saved=localStorage.getItem('spb_admin_pin')||'2468';
+ if($('adminPinInput').value===saved){adminUnlocked=true;renderGallery();syncCameraSettings();go('admin');showAdminTab('cameraAdmin');}
+ else $('adminLoginError').textContent='PIN tidak sesuai. Coba lagi.';
+}
+function adminLogout(){adminUnlocked=false;stopAdminPreview();go('welcome');}
+function showAdminTab(id){
+ if(!adminUnlocked)return;
+ document.querySelectorAll('.admin-tab').forEach(el=>el.hidden=true);
+ $(id).hidden=false;
+ if(id==='galleryAdmin')renderGallery();
+}
+async function startAdminPreview(){
+ if(!adminUnlocked)return;
+ if(phoneRemoteStream){$('adminVideo').srcObject=phoneRemoteStream;await $('adminVideo').play();$('adminCameraHelp').hidden=true;return;}
+ if(!stream){const ok=await ensureCamera();if(!ok)return;}
+ $('adminVideo').srcObject=stream;await $('adminVideo').play();$('adminCameraHelp').hidden=true;syncCameraSettings();
+}
+function setPhoneStatus(message,connected=false){phoneConnected=connected;$('phoneConnectionStatus').textContent=message;$('phoneConnectionStatus').style.color=connected?'#8fd6a8':'#e5b49b';}
+function startPhonePairing(){
+ if(!adminUnlocked)return;
+ if(typeof Peer==='undefined'){alert('Library koneksi belum termuat. Pastikan tablet memiliki internet lalu coba lagi.');return;}
+ stopPhonePairing();setPhoneStatus('Membuat koneksi...');phoneToken=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ phonePeer=new Peer(undefined,{debug:1});
+ phonePeer.on('open',id=>{const url=PHONE_CAMERA_PAGE+'?peer='+encodeURIComponent(id)+'&token='+encodeURIComponent(phoneToken);$('phoneQr').innerHTML='';new QRCode($('phoneQr'),{text:url,width:154,height:154});$('phonePairUrl').textContent=url;setPhoneStatus('Menunggu iPhone scan QR...');});
+ phonePeer.on('connection',conn=>{if(!conn.metadata||conn.metadata.token!==phoneToken){conn.close();return;}phoneData=conn;conn.on('open',()=>{setPhoneStatus('iPhone terhubung. Menunggu kamera...',true);});conn.on('data',data=>{if(data&&data.type==='phone-ready')setPhoneStatus('iPhone siap. Kamera terhubung.',true);});conn.on('close',()=>{phoneData=null;phoneRemoteStream=null;setPhoneStatus('Koneksi iPhone terputus.');});});
+ phonePeer.on('call',call=>{if(!call.metadata||call.metadata.token!==phoneToken){call.close();return;}phoneCall=call;call.answer();call.on('stream',remote=>{phoneRemoteStream=remote;$('adminVideo').srcObject=remote;$('video').srcObject=remote;$('adminCameraHelp').hidden=true;$('cameraHelp').hidden=true;setPhoneStatus('Live view iPhone aktif.',true);});call.on('close',()=>{phoneRemoteStream=null;setPhoneStatus('Live view terputus.');});});
+ phonePeer.on('error',err=>{setPhoneStatus('Koneksi gagal: '+err.type);});
+}
+function stopPhonePairing(){
+ try{if(phoneData)phoneData.close();if(phoneCall)phoneCall.close();if(phonePeer)phonePeer.destroy();}catch(e){}
+ phonePeer=null;phoneData=null;phoneCall=null;phoneRemoteStream=null;$('phoneQr').innerHTML='<span style="color:#333;font-size:12px;text-align:center">QR belum aktif</span>';$('phonePairUrl').textContent='';setPhoneStatus('Belum terhubung');
+}
+function requestPhonePhoto(){return new Promise((resolve,reject)=>{if(!phoneData||!phoneConnected)return reject(new Error('iPhone belum terhubung'));let parts=[],total=0;const timer=setTimeout(()=>reject(new Error('Waktu pengambilan foto habis.')),15000);const handler=data=>{if(!data)return;if(data.type==='photo-start'){parts=[];total=data.total;}
+ else if(data.type==='photo-chunk'){parts[data.index]=data.chunk;if(parts.filter(Boolean).length===total){clearTimeout(timer);phoneData.off('data',handler);const binary=atob(parts.join(''));const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);resolve(new Blob([bytes],{type:'image/jpeg'}));}}
+ else if(data.type==='photo-error'){clearTimeout(timer);phoneData.off('data',handler);reject(new Error(data.message||'Gagal mengambil foto'));}};phoneData.on('data',handler);phoneData.send({type:'capture'});});}
+
+function stopAdminPreview(){if($('adminVideo'))$('adminVideo').srcObject=null;}
+function changeAdminPin(){
+ const value=$('newAdminPin').value.trim();
+ if(!/^\\d{4,8}$/.test(value)){alert('PIN harus terdiri dari 4 sampai 8 angka.');return;}
+ localStorage.setItem('spb_admin_pin',value);$('newAdminPin').value='';alert('PIN admin berhasil diperbarui.');
+}
+
+async function updateCameraSetting(key,value){
+ cameraSettings[key]=key==='mirror'?!!value:(key==='resolution'?String(value):Number(value));
+ try{localStorage.setItem('spb_camera_settings',JSON.stringify(cameraSettings))}catch(e){}
+ syncCameraSettings();
+ if(key==='resolution'&&stream)await ensureCamera();
+}
+function resetCameraSettings(){cameraSettings={resolution:'1080',brightness:100,contrast:105,saturation:110,mirror:true};try{localStorage.setItem('spb_camera_settings',JSON.stringify(cameraSettings))}catch(e){}syncCameraSettings();if(stream)ensureCamera()}
+async function ensureCamera(){
+ if(!navigator.mediaDevices?.getUserMedia){alert('Perangkat tidak mendukung akses kamera.');return false}
  try{
-  for(let i=0;i<4;i++){
-   for(let n=delay;n>0;n--){countdownEl.textContent=n;countdownEl.classList.remove('hidden');await wait(1000)}
-   countdownEl.classList.add('hidden');const blob=await takeShot();shots.push(blob);
-   flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');updateUI();
-   if(i<3)await wait(650);
-  }
-  makeStrip();document.getElementById('resultSection').classList.remove('hidden');document.getElementById('resultSection').scrollIntoView({behavior:'smooth'});
- }catch(e){alert('Sesi foto gagal: '+e.message)}
- finally{countdownEl.classList.add('hidden');busy=false;captureBtn.disabled=false;resetBtn.disabled=false;captureBtn.textContent='Ambil Ulang 4 Foto'}
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  const height=Number(cameraSettings.resolution)||1080,width=Math.round(height*16/9);
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:width},height:{ideal:height}},audio:false});
+  $('video').srcObject=stream;await $('video').play();syncCameraSettings();$('cameraHelp').hidden=true;$('switchBtn').disabled=false;$('startSessionBtn').textContent='MULAI 4 FOTO';return true
+ }catch(e){$('cameraHelp').hidden=false;const localFile=location.protocol==='file:';$('cameraHelp').textContent=localFile?'Preview kamera tidak tersedia saat HTML dibuka langsung dari file komputer. Jalankan melalui HTTPS/localhost atau gunakan APK di tablet.':'Kamera belum aktif. Izinkan akses kamera pada perangkat.';alert(localFile?'Browser membatasi kamera untuk file HTML yang dibuka langsung. Coba melalui HTTPS/localhost atau gunakan APK di tablet.':'Kamera tidak bisa diakses: '+e.message);return false}
 }
-function updateUI(){
- document.getElementById('shotCount').textContent=shots.length+' / 4';
- document.getElementById('progressBar').style.width=(shots.length*25)+'%';
- shots.forEach((blob,i)=>{const img=document.createElement('img');const url=URL.createObjectURL(blob);img.src=url;thumbs[i].replaceChildren(img)});
- for(let i=shots.length;i<4;i++)thumbs[i].innerHTML='<span>0'+(i+1)+'</span>';
-}
-function loadImage(blob){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=URL.createObjectURL(blob)})}
-async function makeStrip(){
- const canvas=document.getElementById('stripCanvas'),ctx=canvas.getContext('2d');
- const W=720,H=2200,pad=28,gap=18,top=130,bottom=110,photoH=(H-top-bottom-gap*3-pad*2)/4;
- canvas.width=W;canvas.height=H;
- ctx.fillStyle='#f7efe3';ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#a94f32';ctx.textAlign='center';ctx.font='bold 28px Arial';ctx.fillText('TJIWALEN PHOTO BOOTH',W/2,60);
- ctx.fillStyle='#6e5748';ctx.font='20px Arial';ctx.fillText('A LITTLE MOMENT, A CUTE MEMORY',W/2,94);
+async function beginCamera(){go('camera');$('pose').textContent='Kamera sedang disiapkan.';if(phoneRemoteStream){$('video').srcObject=phoneRemoteStream;$('cameraHelp').hidden=true;$('startSessionBtn').textContent='MULAI 4 FOTO';return;}const ok=await ensureCamera();if(ok){$('video').srcObject=stream;syncCameraSettings();}}
+async function switchCamera(){facing=facing==='user'?'environment':'user';await ensureCamera()}
+const poses=['Pose 1: Senyum natural!','Pose 2: Buat peace sign ✌️','Pose 3: Coba pose paling ekspresifmu!','Pose 4: Pose penutup paling keren!'];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function startSession(){if(busy)return;if(!phoneConnected&&!stream){if(!await ensureCamera())return}busy=true;blobs=[];$('startSessionBtn').disabled=true;$('switchBtn').disabled=true;renderShots();
+try{for(let i=0;i<4;i++){ $('pose').textContent=poses[i];for(let n=3;n>0;n--){$('count').hidden=false;$('count').textContent=n;await wait(1000)}$('count').hidden=true;let blob;if(phoneConnected){blob=await requestPhonePhoto();}else{const c=document.createElement('canvas');c.width=$('video').videoWidth||1280;c.height=$('video').videoHeight||720;const x=c.getContext('2d');if(facing==='user'&&cameraSettings.mirror){x.translate(c.width,0);x.scale(-1,1)}x.filter=cameraFilter();x.drawImage($('video'),0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));}blobs.push(blob);renderShots();$('shotProgress').textContent=`${blobs.length} dari 4 foto`; $('progress').style.width=(blobs.length*25)+'%';await wait(600)}
+ await makeStrip(true);await saveToAppGallery();go('result');
+}catch(e){alert('Sesi foto tidak berhasil: '+e.message)}
+finally{busy=false;$('startSessionBtn').disabled=false;$('switchBtn').disabled=false;$('count').hidden=true}}
+function renderShots(){const holder=$('shots');holder.innerHTML='';for(let i=0;i<4;i++){const d=document.createElement('div');d.className='shot';if(blobs[i]){const im=document.createElement('img');im.src=URL.createObjectURL(blobs[i]);d.appendChild(im)}else d.textContent=String(i+1).padStart(2,'0');holder.appendChild(d)}}
+function loadImg(blob){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(blob)})}
+async function makeStrip(withWatermark=true){
+ const c=$('strip'),ctx=c.getContext('2d'),W=c.width,H=c.height,pad=48,head=205,foot=250,gap=16,ph=(H-head-foot-gap*3-pad*2)/4;
+ const paper='#F2EBDD',ink='#27231F',accent='#A65338';
+ ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle=ink;
+ ctx.font='900 48px Arial';ctx.fillText('GARUT STREET PHOTOBOOTH',W/2,100);
+ ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(100,145);ctx.lineTo(W-100,145);ctx.stroke();
  for(let i=0;i<4;i++){
-  const img=await loadImage(shots[i]);const x=pad,y=top+i*(photoH+gap),w=W-pad*2,h=photoH;
-  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
-  ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,10);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.restore();
+  const im=await loadImg(blobs[i]);const x=pad,y=head+i*(ph+gap),w=W-pad*2,h=ph;
+  const scale=Math.max(w/im.width,h/im.height),sw=w/scale,sh=h/scale,sx=(im.width-sw)/2,sy=(im.height-sh)/2;
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);ctx.restore();
+  ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.strokeRect(x,y,w,h);
+  if(withWatermark){ctx.save();ctx.translate(W/2,y+h/2);ctx.rotate(-Math.PI/8);ctx.textAlign='center';ctx.font='900 42px Arial';ctx.fillStyle='rgba(255,255,255,.58)';ctx.strokeStyle='rgba(30,25,20,.24)';ctx.lineWidth=1;ctx.strokeText('GARUT STREET PHOTOBOOTH',0,0);ctx.fillText('GARUT STREET PHOTOBOOTH',0,0);ctx.restore();}
  }
- ctx.fillStyle='#a94f32';ctx.font='bold 24px Arial';ctx.fillText('TIGA RASA. SATU CERITA.',W/2,H-48);
+ const caption=($('customerCaption')?.value||'').trim()||'YOUR MOMENT';
+ ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='900 42px Arial';let display=caption;
+ while(display.length>3&&ctx.measureText(display).width>W-100)display=display.slice(0,-1);
+ if(display!==caption)display+='…';ctx.fillText(display,W/2,H-175);
+ ctx.fillStyle=accent;ctx.font='bold 23px Arial';ctx.fillText('YOUR STREET. YOUR STORY. YOUR MEMORIES.',W/2,H-120);
+ ctx.fillStyle=ink;ctx.font='bold 24px Arial';ctx.fillText('@garutstreetphotobooth',W/2,H-75);
+ ctx.font='16px Arial';ctx.fillStyle='#776D60';ctx.fillText('GARUT  •  '+new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),W/2,H-35);
 }
-captureBtn.addEventListener('click',runSession);
-resetBtn.addEventListener('click',()=>{shots.length=0;updateUI();captureBtn.textContent='Mulai 4 Foto';document.getElementById('resultSection').classList.add('hidden');resetBtn.disabled=true});
-document.getElementById('againBtn').addEventListener('click',()=>{document.getElementById('resultSection').classList.add('hidden');shots.length=0;updateUI();captureBtn.textContent='Mulai 4 Foto';captureBtn.scrollIntoView({behavior:'smooth',block:'center'})});
-document.getElementById('downloadBtn').addEventListener('click',()=>{const a=document.createElement('a');a.download='Tjiwalen-Photo-Strip.jpg';a.href=document.getElementById('stripCanvas').toDataURL('image/jpeg',.95);a.click()});
+async function downloadStrip(withWatermark=true){
+ await makeStrip(withWatermark);const data=$('strip').toDataURL('image/jpeg',.96),name='GarutStreetPhotobooth-'+(withWatermark?'watermark-':'')+Date.now()+'.jpg';
+ try{if(window.AndroidBridge?.saveImage){const result=window.AndroidBridge.saveImage(data,name);$('saveStatus').textContent=result||'Foto berhasil disimpan ke Galeri.';return}}
+ catch(e){console.error(e)}
+ const a=document.createElement('a');a.href=data;a.download=name;a.click();$('saveStatus').textContent='Foto disiapkan. Periksa folder Download atau Galeri.';
+}
+function requestClean(){const ok=confirm('Versi tanpa watermark diberikan setelah kamu memberikan apresiasi seikhlasnya kepada petugas. Apakah apresiasi sudah diberikan?');if(ok)downloadStrip(false);}
+function retake(){blobs=[];renderShots();$('progress').style.width='0%';$('shotProgress').textContent='0 dari 4 foto';go('camera');$('pose').textContent='Ayo coba lagi!'}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null}
 
-
-</script>
-</body>
-</html>
+async function saveToAppGallery(){
+ try{
+  // Simpan versi bersih untuk arsip internal petugas, lalu pulihkan preview watermark untuk pelanggan.
+  await makeStrip(false);
+  const source=$('strip'),thumb=document.createElement('canvas'),tw=420,th=Math.round(source.height*tw/source.width);
+  thumb.width=tw;thumb.height=th;thumb.getContext('2d').drawImage(source,0,0,tw,th);
+  const item={id:Date.now(),date:new Date().toLocaleString('id-ID'),name:($('customerCaption')?.value||'').trim()||'Tanpa nama',image:thumb.toDataURL('image/jpeg',.82)};
+  let items=JSON.parse(localStorage.getItem('spb_gallery')||'[]');items.unshift(item);items=items.slice(0,20);
+  localStorage.setItem('spb_gallery',JSON.stringify(items));
+  await makeStrip(true);
+  $('saveStatus').textContent='Arsip foto versi bersih tersimpan di Galeri petugas. Pelanggan tetap menerima versi watermark.';
+ }catch(e){
+  try{await makeStrip(true)}catch(ignore){}
+  $('saveStatus').textContent='Penyimpanan galeri penuh. Arsip foto belum tersimpan.';
+ }
+}
+function renderGallery(){
+ const grid=$('galleryGrid');if(!grid)return;
+ let items=[];try{items=JSON.parse(localStorage.getItem('spb_gallery')||'[]')}catch(e){}
+ if(!items.length){grid.innerHTML='<div class="gallery-empty">Belum ada foto tersimpan. Setiap sesi foto yang selesai akan muncul di sini otomatis.</div>';return}
+ grid.innerHTML=items.map(item=>`<div class="gallery-card"><img src="${item.image}" alt="Photostrip tersimpan"><b>${escapeGalleryText(item.name)}</b><small>${escapeGalleryText(item.date)}</small><button class="secondary" style="width:100%;padding:10px;font-size:12px" onclick="downloadGalleryItem(${item.id})">Simpan ke perangkat</button></div>`).join('');
+}
+function escapeGalleryText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function openGallery(){if(!adminUnlocked){showAdminLogin();return;}showAdminTab('galleryAdmin');go('admin');}
+function downloadGalleryItem(id){
+ let items=[];try{items=JSON.parse(localStorage.getItem('spb_gallery')||'[]')}catch(e){}
+ const item=items.find(x=>x.id===id);if(!item)return;
+ const filename='GarutStreetPhotobooth-Galeri-'+id+'.jpg';
+ try{
+  if(window.AndroidBridge?.saveImage){
+   const result=window.AndroidBridge.saveImage(item.image,filename);
+   alert(result||'Foto bersih berhasil disimpan ke Galeri perangkat.');
+   return;
+  }
+ }catch(e){console.error(e)}
+ const a=document.createElement('a');a.href=item.image;a.download=filename;a.click();
+}
+function newCustomer(){stopCamera();blobs=[];selected=0;if($('publishConsent'))$('publishConsent').checked=false;$('progress').style.width='0%';$('shotProgress').textContent='0 dari 4 foto';$('saveStatus').textContent='Versi gratis akan disimpan dengan watermark.';try{cameraSettings={...cameraSettings,...JSON.parse(localStorage.getItem('spb_camera_settings')||'{}')}}catch(e){}syncCameraSettings();renderTemplates();renderShots();go('welcome')}
+try{cameraSettings={...cameraSettings,...JSON.parse(localStorage.getItem('spb_camera_settings')||'{}')}}catch(e){}syncCameraSettings();renderTemplates();renderShots();
+</script></body></html>
